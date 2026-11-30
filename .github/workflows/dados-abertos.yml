@@ -6,12 +6,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: write   # só para enviar o ramo; o PR é aberto por uma pessoa
 
 jobs:
   atualizar:
-    name: Atualiza as cópias locais e abre um PR
+    name: Atualiza as cópias locais e envia um ramo
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -26,12 +25,10 @@ jobs:
       - name: Testes (inclui a conferência das cópias reais)
         working-directory: api
         run: pytest
-      - name: Abre um PR se algo mudou
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Envia um ramo se algo mudou (o PR é aberto por uma pessoa)
         run: |
           if git diff --quiet -- api/confere/snapshots; then
-            echo "Sem mudanças nos dados abertos."
+            echo "Sem mudanças nos dados abertos." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           ramo="dados-abertos/$(date +%Y-%m-%d)"
@@ -41,6 +38,19 @@ jobs:
           git add api/confere/snapshots
           git commit -m "chore(dados): atualiza as cópias locais dos dados abertos"
           git push origin "$ramo"
-          gh pr create --base main --head "$ramo" \
-            --title "Dados abertos: atualização semanal" \
-            --body "Cópias locais regeneradas por \`scripts/atualizar-snapshots.py\` (já minimizadas, sem contato nem endereço). Os testes rodaram neste job. PRs abertos com o token do Actions não disparam a CI: feche e reabra para rodá-la. Se este passo falhar com 'not permitted to create pull requests', ligue Settings → Actions → General → 'Allow GitHub Actions to create and approve pull requests'."
+          link="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${ramo}?expand=1"
+          echo "::notice title=Dados abertos atualizados::Ramo ${ramo} pronto. Abra o PR: ${link}"
+          {
+            echo "## Dados abertos atualizados"
+            echo
+            echo "Ramo \`${ramo}\` enviado; os testes já rodaram neste job."
+            echo
+            echo "**Abra o PR:** ${link}"
+            echo
+            echo "Arquivos alterados:"
+            echo
+            git show --stat --format= HEAD | sed 's/^/    /'
+            echo
+            echo "O repositório não deixa o GitHub Actions abrir PRs (de propósito), então este passo só avisa."
+            echo "Ramos \`dados-abertos/*\` mais antigos ficam obsoletos: o mais novo já inclui tudo."
+          } >> "$GITHUB_STEP_SUMMARY"
