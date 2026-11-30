@@ -25,7 +25,7 @@ A CLI (`cli/`) é cliente da mesma API e **não guarda nada** (sem arquivo de co
 
 ## Cópia local dos dados abertos (M5)
 
-Bancos, Pix, municípios, NCM e corretoras vêm de uma **cópia no repositório** (`api/confere/snapshots/*.json.gz`), gerada por `scripts/atualizar-snapshots.py` e atualizada toda semana por um fluxo do GitHub que abre um PR. A cópia já é minimizada (das corretoras: sem e-mail, telefone, endereço, patrimônio; teste automático confere) e só tem dados públicos de pessoas jurídicas e tabelas oficiais. Enquanto a cópia tem até 14 dias, **não há chamada à BrasilAPI** para essas listas. Isso reduz a dependência e a exposição a processamento fora do Brasil (vendors/brasilapi.md). O histórico do Git guarda versões antigas dessas listas públicas.
+Bancos, Pix, municípios, NCM e corretoras vêm de uma **cópia no repositório** (`api/confere/snapshots/*.json.gz`), gerada por `scripts/atualizar-snapshots.py` e atualizada toda semana por um fluxo do GitHub que envia um ramo e mostra o link para uma pessoa abrir o PR (revisão humana antes de entrar). A cópia já é minimizada (das corretoras: sem e-mail, telefone, endereço, patrimônio; teste automático confere) e só tem dados públicos de pessoas jurídicas e tabelas oficiais. Enquanto a cópia tem até 14 dias, **não há chamada à BrasilAPI** para essas listas. Isso reduz a dependência e a exposição a processamento fora do Brasil (vendors/brasilapi.md). O histórico do Git guarda versões antigas dessas listas públicas.
 
 ## Minimização aplicada
 
