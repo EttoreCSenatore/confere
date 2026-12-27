@@ -1,13 +1,18 @@
+# PAUSADO: `open-pull-requests-limit: 0` desliga as atualizações de versão. Para religar, reverta o commit que pôs
+# esta linha. Alertas e correções de segurança têm configuração própria e não mudam aqui.
 version: 2
 updates:
   - package-ecosystem: pip
     directory: /api
+    open-pull-requests-limit: 0
     schedule: {interval: weekly}
   - package-ecosystem: pip
     directory: /cli
+    open-pull-requests-limit: 0
     schedule: {interval: weekly}
   - package-ecosystem: npm
     directory: /web
+    open-pull-requests-limit: 0
     schedule: {interval: weekly}
     ignore:
       # Tipos do Node devem acompanhar o Node que rodamos e testamos na CI (24).
@@ -15,6 +20,7 @@ updates:
         update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /website
+    open-pull-requests-limit: 0
     schedule: {interval: weekly}
     ignore:
       # TypeScript 7 remove `baseUrl`, que o @docusaurus/tsconfig ainda usa: esperar o Docusaurus.
@@ -22,6 +28,7 @@ updates:
         update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /deploy
+    open-pull-requests-limit: 0
     schedule: {interval: weekly}
     ignore:
       # Python e Node da imagem sobem junto com a CI (que testa em Python 3.13 e Node 24), de propósito.
@@ -31,4 +38,5 @@ updates:
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0
     schedule: {interval: weekly}
